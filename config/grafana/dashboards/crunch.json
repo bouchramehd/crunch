@@ -1,0 +1,17 @@
+{
+  "annotations": {"list": []},
+  "editable": true,
+  "panels": [
+    {"type":"stat","title":"Workers vivants","targets":[{"expr":"sum(up{job=\"spark-workers\"})","legendFormat":"workers"}],"gridPos":{"h":5,"w":6,"x":0,"y":0}},
+    {"type":"stat","title":"Applications en cours (master)","targets":[{"expr":"sum({__name__=~\"metrics_master_apps_.*\"})","legendFormat":"applications"}],"gridPos":{"h":5,"w":6,"x":6,"y":0}},
+    {"type":"timeseries","title":"CPU par conteneur","targets":[{"expr":"sum by (name) (rate(container_cpu_usage_seconds_total{name=~\"spark.*|prometheus|grafana|cadvisor\"}[1m]))","legendFormat":"{{name}}"}],"fieldConfig":{"defaults":{"unit":"cores"}},"gridPos":{"h":8,"w":12,"x":0,"y":5}},
+    {"type":"timeseries","title":"Mémoire par conteneur","targets":[{"expr":"container_memory_working_set_bytes{name=~\"spark.*|prometheus|grafana|cadvisor\"}","legendFormat":"{{name}}"}],"fieldConfig":{"defaults":{"unit":"bytes"}},"gridPos":{"h":8,"w":12,"x":12,"y":5}},
+    {"type":"timeseries","title":"Réseau des workers (shuffle)","targets":[{"expr":"sum by (name) (rate(container_network_receive_bytes_total{name=~\"spark-worker.*\"}[1m]))","legendFormat":"RX {{name}}"},{"expr":"sum by (name) (rate(container_network_transmit_bytes_total{name=~\"spark-worker.*\"}[1m]))","legendFormat":"TX {{name}}"}],"fieldConfig":{"defaults":{"unit":"Bps"}},"gridPos":{"h":8,"w":24,"x":0,"y":13}}
+  ],
+  "schemaVersion": 39,
+  "tags": ["spark", "crunch"],
+  "templating": {"list": []},
+  "time": {"from": "now-15m", "to": "now"},
+  "title": "Crunch – Spark & Monitoring",
+  "version": 1
+}
